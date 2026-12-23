@@ -2,7 +2,10 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a1220">
 <title>פאדל זוגות</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23d7f52a'/><path d='M4 10c8 2 8 10 0 13M28 9c-8 2-8 11 0 14' fill='none' stroke='white' stroke-width='2'/></svg>">
 <style>
@@ -16,6 +19,14 @@ h1{margin:0;font-size:40px}
 .keys{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:18px}
 kbd{font:600 16px system-ui;background:#1c2a42;border:1px solid #40557a;border-radius:6px;padding:3px 9px}
 #full{position:fixed;left:14px;bottom:14px;width:44px;height:44px;border:0;border-radius:8px;background:#0a1220a0;color:#fff;font-size:22px;cursor:pointer;display:none}
+.touch{display:none}
+#turn{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px;box-sizing:border-box;text-align:center;background:#0a1220;z-index:5}
+#turn b{font-size:28px}
+#turn span{color:#b9c4d6;font-size:19px;max-width:20em}
+#turn svg{width:112px;height:112px}
+#land{border:0;border-radius:14px;background:#d7f52a;color:#0a1220;font:700 24px system-ui;padding:18px 36px;display:none}
+@media (pointer:coarse){.touch{display:block}.keys{display:none}h1{font-size:34px}#note{font-size:18px}}
+@media (pointer:coarse) and (orientation:portrait){#turn{display:flex}}
 </style>
 </head>
 <body>
@@ -23,24 +34,37 @@ kbd{font:600 16px system-ui;background:#1c2a42;border:1px solid #40557a;border-r
 <div id="load">
 <h1>פאדל זוגות</h1>
 <div class="keys"><span><kbd>חצים</kbd> תנועה וכיוון</span><span><kbd>A</kbd> חבטה</span><span><kbd>S</kbd> לוב</span><span><kbd>D</kbd> הנחתה</span></div>
+<div class="touch">אצבע שמאל זזה, אצבע ימין חובטת: מחזיקים ומשחררים בירוק</div>
 <div id="bar" role="progressbar" aria-label="טעינה"><div id="fill"></div></div>
 <div id="note">טוען את המשחק...</div>
 </div>
 <button id="full" aria-label="מסך מלא" title="מסך מלא">⛶</button>
+<div id="turn">
+<svg viewBox="0 0 112 112" fill="none" stroke="#d7f52a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="50" width="84" height="46" rx="8"/><path d="M30 34a34 34 0 0 1 50-6M82 14v15H67"/></svg>
+<b>סובבו את הטלפון לרוחב</b><span>המשחק ממלא את המסך כשהטלפון שוכב. אם המסך לא מסתובב, בטלו את נעילת הסיבוב.</span>
+<button id="land">מסך מלא לרוחב</button>
+</div>
 <script>
+// Unity 6000.7 stops at every touch when it uses the browser's own suspending calls; without them it takes its older way
+try { delete WebAssembly.Suspending; delete WebAssembly.promising; } catch (e) { console.log(e.message); }
 const $ = id => document.getElementById(id), canvas = $("unity-canvas");
 const fail = t => { $("load").style.display = "flex"; $("bar").style.display = "none"; $("note").textContent = t; };
+// phones: the first touch fills the screen and turns it sideways, where the browser can do that (not on iPhone)
+const finger = matchMedia("(pointer:coarse)").matches, root = document.documentElement, canFill = !!root.requestFullscreen;
+const fill = async () => { try { if (!document.fullscreenElement) await root.requestFullscreen({ navigationUI: "hide" }); await screen.orientation.lock("landscape"); } catch (e) { console.log("full screen: " + e.message); } };
+if (finger && canFill) { $("land").style.display = "block"; $("land").onclick = fill; let tries = 0; const first = () => { if (document.fullscreenElement || ++tries > 2) canvas.removeEventListener("pointerup", first); else fill(); }; canvas.addEventListener("pointerup", first); }
+const button = () => { $("full").style.display = window.game && canFill && !document.fullscreenElement ? "block" : "none"; }; document.addEventListener("fullscreenchange", button);
 // the arrows and space must not scroll the page
 addEventListener("keydown", e => { if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault(); });
-const s = document.createElement("script"); s.src = "Build/Build-Web.loader.js?v=1.3.0";
+const s = document.createElement("script"); s.src = "Build/Build-Web.loader.js?v=1.4.0";
 s.onerror = () => fail("קובצי המשחק לא נטענו. נסו לרענן את הדף.");
 s.onload = () => createUnityInstance(canvas, {
-  dataUrl: "Build/Build-Web.data.unityweb?v=1.3.0", frameworkUrl: "Build/Build-Web.framework.js.unityweb?v=1.3.0", codeUrl: "Build/Build-Web.wasm.unityweb?v=1.3.0",
-  streamingAssetsUrl: "StreamingAssets", companyName: "Padel", productName: "Padel Pro", productVersion: "1.3.0",
+  dataUrl: "Build/Build-Web.data.unityweb?v=1.4.0", frameworkUrl: "Build/Build-Web.framework.js.unityweb?v=1.4.0", codeUrl: "Build/Build-Web.wasm.unityweb?v=1.4.0",
+  streamingAssetsUrl: "StreamingAssets", companyName: "Padel", productName: "Padel Pro", productVersion: "1.4.0",
   devicePixelRatio: Math.min(devicePixelRatio || 1, 1.5),
   showBanner: (m, type) => { console.log(type + ": " + m); if (type === "error") fail("המשחק נתקל בשגיאה. נסו לרענן, או דפדפן Chrome או Edge עדכני."); }
 }, p => { $("fill").style.width = Math.round(p * 100) + "%"; if (p >= .9) $("note").textContent = "כמעט מוכן..."; })
-  .then(u => { window.game = u; $("load").style.display = "none"; canvas.focus(); $("full").style.display = "block"; $("full").onclick = () => { u.SetFullscreen(1); canvas.focus(); }; })
+  .then(u => { window.game = u; $("load").style.display = "none"; canvas.focus(); button(); $("full").onclick = () => { if (finger) fill(); else u.SetFullscreen(1); canvas.focus(); }; })
   .catch(e => { console.error(e); fail("המשחק לא נפתח בדפדפן הזה. נסו Chrome או Edge עדכני."); });
 if (!document.createElement("canvas").getContext("webgl2")) fail("המשחק צריך דפדפן עם WebGL 2, למשל Chrome או Edge עדכני."); else document.body.appendChild(s);
 </script>
