@@ -59,11 +59,11 @@ if (finger && canFill) { $("land").style.display = "block"; $("land").onclick = 
 const button = () => { $("full").style.display = window.game && canFill && !document.fullscreenElement ? "block" : "none"; }; document.addEventListener("fullscreenchange", button);
 // the arrows and space must not scroll the page
 addEventListener("keydown", e => { if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault(); });
-const s = document.createElement("script"); s.src = "Build/Build-Web.loader.js?v=1.8.0";
+const s = document.createElement("script"); s.src = "Build/Build-Web.loader.js?v=1.8.1";
 s.onerror = () => fail("The game files did not load. Try refreshing the page.");
 s.onload = () => createUnityInstance(canvas, {
-  dataUrl: "Build/Build-Web.data.unityweb?v=1.8.0", frameworkUrl: "Build/Build-Web.framework.js.unityweb?v=1.8.0", codeUrl: "Build/Build-Web.wasm.unityweb?v=1.8.0",
-  streamingAssetsUrl: "StreamingAssets", companyName: "Padel", productName: "Padel Pro", productVersion: "1.8.0",
+  dataUrl: "Build/Build-Web.data.unityweb?v=1.8.1", frameworkUrl: "Build/Build-Web.framework.js.unityweb?v=1.8.1", codeUrl: "Build/Build-Web.wasm.unityweb?v=1.8.1",
+  streamingAssetsUrl: "StreamingAssets", companyName: "Padel", productName: "Padel Pro", productVersion: "1.8.1",
   arguments: window.padelArgs || [], devicePixelRatio: Math.min(devicePixelRatio || 1, 1.5),
   showBanner: (m, type) => { console.log(type + ": " + m); if (type === "error") fail("The game ran into an error. Try refreshing, or use an up-to-date Chrome or Edge."); }
 }, p => { $("fill").style.width = Math.round(p * 100) + "%"; if (p >= .9) $("note").textContent = "Almost ready..."; })
