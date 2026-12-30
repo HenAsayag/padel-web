@@ -1,51 +1,60 @@
-# פאדל: משחק דפדפן
+# Padel Pro — browser edition
 
-**לשחק:** https://henasayag.github.io/padel-web/
+3D padel in the browser, doubles or one on one. No installation needed.
 
-גרסה 1.11.0. גרסה רזה: אותו משחק ואותם חוקים כמו במחשב, עם גרפיקה קלה יותר לדפדפן ולטלפון.
+**Play it:** https://henasayag.github.io/padel-web/
 
-| מקש | פעולה |
+Version 1.11.0. This is a lightweight edition: the same game and rules as the desktop version, with lighter graphics for browsers and phones.
+
+## Controls
+
+| Key | Action |
 |---|---|
-| חצים | ריצה. כשמחזיקים כפתור חבטה הם מזיזים גם את המטרה האדומה שמראה לאן הכדור יפגע |
-| A | חבטה והגשה: להחזיק, ולשחרר כשפס הכוח ליד השחקן ירוק |
-| S | לוב, כששני היריבים ליד הרשת |
-| D | מכה רכה לנקודה: להחזיק, להזיז את המטרה, לשחרר |
-| Shift | ספרינט |
-| P | השהיה |
+| Arrow keys | Run. While a shot button is held, they also move the red target that shows where the ball will land |
+| A | Hit and serve: hold, then release when the power bar next to the player is green |
+| S | Lob, for when both opponents are at the net |
+| D | Soft shot to a spot: hold, move the target, release |
+| Shift | Sprint |
+| P | Pause |
 
-**בטלפון:** ג׳ויסטיק בצד שמאל, וכפתור אחד עם מחבט בצד ימין. מחזיקים את המחבט, גוררים לכיוון המכה ומשחררים:
+**On a phone:** a joystick on the left and a single racket button on the right. Hold the racket, drag in the direction of the shot and release:
 
-| גרירה | מכה |
+| Drag | Shot |
 |---|---|
-| בלי גרירה | חבטה רגילה והגשה |
-| למעלה | לוב |
-| למטה | מכה רכה |
+| No drag | Regular hit and serve |
+| Up | Lob |
+| Down | Soft shot |
 
-אפשר להחליף מכה באמצע הטעינה בלי לאבד את העוצמה. למכה רכה לנקודה מדויקת נוגעים במגרש של היריבים, גוררים את המטרה ומרימים את האצבע. נקודה ירוקה במרכז המטרה: אף יריב לא יגיע. צהובה: אולי. אדומה: יריב קרוב.
+You can switch shots while charging without losing power. For a soft shot to an exact spot, touch the opponents' court, drag the target and lift your finger. A green dot in the center of the target means no opponent will reach it, yellow means maybe, and red means an opponent is close.
 
-**שלושה כפתורים בלבד:** כדור גבוה הופך לבד להנחתה. גם המכות המיוחדות יוצאות לבד מהחבטה הרגילה, אחרי שלמדתם אותן וכשהרגע מתאים: כיוון רחב הצידה נותן מכה מסובבת, כיוון אחורה נותן מכה דרך הקיר, וריצה אחורה אחרי כדור שעבר נותנת מכה בין הרגליים. משיגים אותן ב־`Skills` בכוכבים שצוברים במשחק (15, 25 ו־40), וצופים בשתי דוגמאות ומשחקים ארבעה כדורים טובים.
+## How to play
 
-**מטבעות ומקומות:** בוחרים מקום, משלמים כניסה במטבעות, והמנצח מקבל את הקופה, ניסיון ותיק פרסים. מקומות חדשים נפתחים לפי רמה. יש גם טורניר, חנות, גלגל יומי, משימות ומטבעות חינם. המטבעות הם של המשחק בלבד, מרוויחים אותם רק במשחק, והם נשמרים במכשיר. היריבים הם המחשב.
+**Only three buttons:** a high ball turns into a smash on its own. Special shots also come out of the regular hit once you have learned them and the moment is right: aiming wide gives a spin shot, aiming backward gives a shot off the wall, and running back after a ball that passed you gives a shot between the legs. Unlock them under `Skills` with stars earned in play (15, 25 and 40), by watching two examples and playing four good balls.
 
-**מחבטים:** עשרה דגמים אמיתיים, וכל אחד משנה מעט את העוצמה, הדיוק וטווח ההגעה. הציונים מ־padelful.com. הציורים נעשו למשחק, והשמות שייכים לבעליהם. אין קשר בין המשחק ליצרנים.
+**You have to run:** the player does not run to the ball alone. The white ring is the place to stand.
 
-**השחקן שלך:** במסך הראשון בוחרים שיער, צבע שיער, זקן, צבע עור, בגדים ושם, ורצים איתו למשחק. הבחירה נשמרת במכשיר, ואפשר לשנות אותה בפרופיל. אפשר גם לשחק כאחת מארבע הדמויות.
+**The red target on the opponents' court** appears only while a shot button is held. It shows where the ball will land, and any movement shifts it. It is small when you stand in the right place, and its center dot turns green when it is time to release. To turn it off, go to `Settings`, then `Game`, then `Landing circle`.
 
-**זוגות או אחד על אחד:** במסך הבית. משחק בלי מטבעות: `Practice` ואז `Friendly match`.
+## Game modes and progress
 
-**המטרה האדומה במגרש של היריבים:** מופיעה רק כשמחזיקים כפתור חבטה, מראה איפה הכדור ינחת, וכל תזוזה מזיזה אותה. היא קטנה כשעומדים במקום הנכון, והנקודה במרכז ירוקה ברגע שכדאי לשחרר את הכפתור. אפשר לכבות אותה: `Settings`, ואז `Game`, ואז `Landing circle`.
+- **Doubles or one on one:** choose on the home screen. To play without coins, go to `Practice`, then `Friendly match`.
+- **Coins and venues:** choose a venue and pay the entry in coins; the winner takes the pot, experience and a prize bag. New venues open by level. There are also a tournament, a shop, a daily wheel, missions and free coins. Coins exist only in the game, are earned only by playing and are stored on the device. The opponents are the computer.
+- **Rackets:** ten real models, each slightly changing power, accuracy and reach. Ratings are from padelful.com. The drawings were made for the game and the names belong to their owners. The game is not affiliated with the manufacturers.
+- **Your player:** on the first screen, choose hair, hair color, beard, skin color, clothes and a name. The choice is saved on the device and can be changed in the profile. You can also play as one of the four characters.
 
-**חייבים לרוץ:** השחקן לא רץ לכדור לבד. הטבעת הלבנה היא המקום לעמוד בו.
+## Playing with a friend
 
-**משחק עם חבר:** `Friends` ואז `Create a game`, ולשלוח את הקישור או את הקוד. אפשר לשלב דפדפן, טלפון, Windows ו־Mac, כל עוד לשניהם יש גרסה 1.11. אפשר לשחק זה נגד זה עם שותפים, אחד על אחד, או יחד נגד המחשב. החיבור ישיר בין שני המכשירים, ויש רשתות סלולריות שחוסמות אותו. ב־WiFi זה עובד בדרך כלל.
+Go to `Friends`, then `Create a game`, and send the link or code. Browser, phone, Windows and Mac can be mixed as long as both sides have version 1.11. Play against each other with partners, one on one, or together against the computer. The connection is direct between the two devices, and some mobile networks block it. It usually works over Wi-Fi.
 
-צריך דפדפן עם WebGL 2, למשל Chrome או Edge עדכני. הטעינה הראשונה ארוכה יותר, ואחריה המשחק נשמר בדפדפן.
+## Requirements
 
-ארבע הדמויות הקבועות מבוססות על אנשים אמיתיים, שהסכימו להופיע במשחק. אין להשתמש בדמותם מחוץ למשחק.
+A browser with WebGL 2, such as an up-to-date Chrome or Edge. The first load takes longer; after that the game is cached in the browser.
 
-קוד המקור: https://github.com/HenAsayag/padel-pro
+The four built-in characters are based on real people who agreed to appear in the game. Their likenesses must not be used outside it.
 
-## קרדיטים
+Source code: https://github.com/HenAsayag/padel-pro
+
+## Credits
 
 - Motion: [100STYLE](https://www.ianxmason.com/100style/), Mason, Starke, Komura 2022, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted for this game
 - Heads: ICT-FaceKit, USC (MIT)
