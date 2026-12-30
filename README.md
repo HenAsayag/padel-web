@@ -4,16 +4,17 @@
 
 **Play it:** https://henasayag.github.io/padel-web/
 
-Version 1.11.0. This is a lightweight edition: the same game and rules as the desktop version, with lighter graphics for browsers and phones.
+Version 1.12.0. This is a lightweight edition: the same game and rules as the desktop version, with lighter graphics for browsers and phones.
 
 ## Controls
 
 | Key | Action |
 |---|---|
-| Arrow keys | Run. While a shot button is held, they also move the red target that shows where the ball will land |
+| Arrow keys | Run. While a shot button is held, your player runs to the ball and the arrows move the red target that shows where the ball will land |
 | A | Hit and serve: hold, then release when the power bar next to the player is green |
 | S | Lob, for when both opponents are at the net |
-| D | Soft shot to a spot: hold, move the target, release |
+| D | Smash, for a high ball |
+| F | Soft shot to a spot: hold, move the target, release |
 | Shift | Sprint |
 | P | Pause |
 
@@ -23,15 +24,15 @@ Version 1.11.0. This is a lightweight edition: the same game and rules as the de
 |---|---|
 | No drag | Regular hit and serve |
 | Up | Lob |
-| Down | Soft shot |
+| Down | Smash |
 
 You can switch shots while charging without losing power. For a soft shot to an exact spot, touch the opponents' court, drag the target and lift your finger. A green dot in the center of the target means no opponent will reach it, yellow means maybe, and red means an opponent is close.
 
 ## How to play
 
-**Only three buttons:** a high ball turns into a smash on its own. Special shots also come out of the regular hit once you have learned them and the moment is right: aiming wide gives a spin shot, aiming backward gives a shot off the wall, and running back after a ball that passed you gives a shot between the legs. Unlock them under `Skills` with stars earned in play (15, 25 and 40), by watching two examples and playing four good balls.
+**Three buttons:** hit, lob and smash. The smash part of the button lights up when the ball is high enough, and on a low ball it becomes a hard hit. Special shots come out of the regular hit once you have learned them and the moment is right: aiming wide gives a spin shot, aiming backward gives a shot off the wall, and running back after a ball that passed you gives a shot between the legs. Unlock them under `Skills` with stars earned in play (15, 25 and 40), by watching two examples and playing four good balls.
 
-**You have to run:** the player does not run to the ball alone. The white ring is the place to stand.
+**Running to the ball:** from the moment you press, your player runs to the ball. Without a press the player neither runs to it nor hits. The yellow mark shows where the ball will land: a ring closes on it, and the ball bounces when the two meet.
 
 **The red target on the opponents' court** appears only while a shot button is held. It shows where the ball will land, and any movement shifts it. It is small when you stand in the right place, and its center dot turns green when it is time to release. To turn it off, go to `Settings`, then `Game`, then `Landing circle`.
 
@@ -44,7 +45,7 @@ You can switch shots while charging without losing power. For a soft shot to an 
 
 ## Playing with a friend
 
-Go to `Friends`, then `Create a game`, and send the link or code. Browser, phone, Windows and Mac can be mixed as long as both sides have version 1.11. Play against each other with partners, one on one, or together against the computer. The connection is direct between the two devices, and some mobile networks block it. It usually works over Wi-Fi.
+Go to `Friends`, then `Create a game`, and send the link or code. Browser, phone, Windows and Mac can be mixed as long as both sides have version 1.12. Play against each other with partners, one on one, or together against the computer. The connection is direct between the two devices, and some mobile networks block it. It usually works over Wi-Fi.
 
 ## Requirements
 
@@ -60,4 +61,5 @@ Source code: https://github.com/HenAsayag/padel-pro
 - Heads: ICT-FaceKit, USC (MIT)
 - Bodies and clothes: MakeHuman / MPFB assets (CC0)
 - Fonts: Inter, Noto Sans Hebrew (OFL 1.1)
+- Rackets, benches, umpire chair and cup: modelled with [Bob](https://github.com/Bndrwe/bob) (MIT)
 - Made with Unity
