@@ -37,7 +37,7 @@ kbd{font:600 16px system-ui;background:#23262d;border:1px solid #5c616d;border-r
 <div id="load">
 <h1>Padel Pro</h1>
 <div class="keys"><span><kbd>Arrows</kbd> move and aim</span><span><kbd>A</kbd> hit</span><span><kbd>S</kbd> lob</span><span><kbd>D</kbd> smash</span><span><kbd>F</kbd> soft shot to a mark</span></div>
-<div class="touch">Left thumb runs, right thumb hits: hold, and let go in the green.<br>Touch their court for a soft shot, drag the mark, let go</div>
+<div class="touch">Left thumb runs. Hold Hit or Smash, let go as the ball arrives.<br>Slide up from Hit for a lob</div>
 <div id="bar" role="progressbar" aria-label="Loading"><div id="fill"></div></div>
 <div id="note">Loading the game...</div>
 </div>
@@ -59,11 +59,11 @@ if (finger && canFill) { $("land").style.display = "block"; $("land").onclick = 
 const button = () => { $("full").style.display = window.game && canFill && !document.fullscreenElement ? "block" : "none"; }; document.addEventListener("fullscreenchange", button);
 // the arrows and space must not scroll the page
 addEventListener("keydown", e => { if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault(); });
-const s = document.createElement("script"); s.src = "Build/Build-Web.loader.js?v=1.12.0";
+const s = document.createElement("script"); s.src = "Build/Build-Web.loader.js?v=1.13.0";
 s.onerror = () => fail("The game files did not load. Try refreshing the page.");
 s.onload = () => createUnityInstance(canvas, {
-  dataUrl: "Build/Build-Web.data.unityweb?v=1.12.0", frameworkUrl: "Build/Build-Web.framework.js.unityweb?v=1.12.0", codeUrl: "Build/Build-Web.wasm.unityweb?v=1.12.0",
-  streamingAssetsUrl: "StreamingAssets", companyName: "Padel", productName: "Padel Pro", productVersion: "1.12.0",
+  dataUrl: "Build/Build-Web.data.unityweb?v=1.13.0", frameworkUrl: "Build/Build-Web.framework.js.unityweb?v=1.13.0", codeUrl: "Build/Build-Web.wasm.unityweb?v=1.13.0",
+  streamingAssetsUrl: "StreamingAssets", companyName: "Padel", productName: "Padel Pro", productVersion: "1.13.0",
   arguments: window.padelArgs || [], devicePixelRatio: Math.min(devicePixelRatio || 1, 1.5),
   showBanner: (m, type) => { console.log(type + ": " + m); if (type === "error") fail("The game ran into an error. Try refreshing, or use an up-to-date Chrome or Edge."); }
 }, p => { $("fill").style.width = Math.round(p * 100) + "%"; if (p >= .9) $("note").textContent = "Almost ready..."; })
